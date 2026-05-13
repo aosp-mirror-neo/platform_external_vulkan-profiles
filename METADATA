@@ -1,0 +1,16 @@
+name: "Vulkan-Profiles"
+description:
+    "Vulkan Profiles Tools"
+
+third_party {
+homepage: "https://github.com/KhronosGroup/Vulkan-Profiles"
+  identifier {
+    type: "Git"
+    value: "https://github.com/KhronosGroup/Vulkan-Profiles.git"
+    primary_source: true
+    version: "fbbca14527706745b1c899ca10fc6ad4453f2280"
+  }
+  version: "fbbca14527706745b1c899ca10fc6ad4453f2280"
+  last_upgrade_date { year: 2026 month: 5 day: 13 }
+  license_type: NOTICE
+}
