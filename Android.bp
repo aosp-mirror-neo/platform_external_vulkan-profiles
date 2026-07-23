@@ -1,0 +1,88 @@
+// Copyright (C) 2026 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// WARNING: This is auto-generated file. Do not modify, since changes will
+// be lost! Modify scripts/gen_android_bp.py instead.
+
+package {
+    default_applicable_licenses: ["external_vulkan-profiles_license"],
+}
+
+license {
+    name: "external_vulkan-profiles_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-Apache-2.0",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+genrule {
+    name: "vulkan_profiles_gen_src",
+    srcs: [
+        "profiles/VP_ANDROID_baseline_2021.json",
+        "profiles/VP_ANDROID_baseline_2022.json",
+        ":vulkan_headers_registry_vvl",
+    ],
+    out: [
+        "vulkan_profiles.cpp",
+    ],
+    tool_files: [
+        "scripts/generate_code.sh",
+        "scripts/gen_profiles_file.py",
+        "scripts/gen_profiles_solution.py",
+    ],
+    cmd: "$(location scripts/generate_code.sh) --registry $(location :vulkan_headers_registry_vvl) --out-cpp $(out)",
+}
+
+genrule {
+    name: "vulkan_profiles_gen_headers",
+    srcs: [
+        "profiles/VP_ANDROID_baseline_2021.json",
+        "profiles/VP_ANDROID_baseline_2022.json",
+        ":vulkan_headers_registry_vvl",
+    ],
+    out: [
+        "vulkan/vulkan_profiles.h",
+        "vulkan/vulkan_profiles.hpp",
+    ],
+    tool_files: [
+        "scripts/generate_code.sh",
+        "scripts/gen_profiles_file.py",
+        "scripts/gen_profiles_solution.py",
+    ],
+    cmd: "$(location scripts/generate_code.sh) --registry $(location :vulkan_headers_registry_vvl) --out-h $(genDir)/vulkan/vulkan_profiles.h --out-hpp $(genDir)/vulkan/vulkan_profiles.hpp",
+}
+
+cc_library_static {
+    name: "libvulkan_profiles",
+    generated_sources: ["vulkan_profiles_gen_src"],
+    generated_headers: ["vulkan_profiles_gen_headers"],
+    export_generated_headers: ["vulkan_profiles_gen_headers"],
+    header_libs: [
+        "vulkan_headers_vvl",
+    ],
+    export_header_lib_headers: [
+        "vulkan_headers_vvl",
+    ],
+    sdk_version: "current",
+    stl: "libc++_static",
+    cflags: [
+        "-Wno-error",
+        "-Wno-unused-parameter",
+        "-DVK_USE_PLATFORM_ANDROID_KHR",
+    ],
+}
